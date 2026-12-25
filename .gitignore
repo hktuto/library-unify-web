@@ -22,3 +22,6 @@ yarn-error.log*
 
 # Strapi updater
 .strapi-updater.json
+
+# hkrw2026 static: media is pulled by apps/hkrw2026/scripts/pull-media.mjs, not stored in repo
+apps/hkrw2026/public/uploads/
