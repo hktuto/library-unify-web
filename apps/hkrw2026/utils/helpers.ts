@@ -3,9 +3,6 @@ export function getStrapiData<T>(data: any): T {
 }
 
 export function imgUrlConverter(url: string) {
-  const {
-    public: { STRAPI_URL },
-  } = useRuntimeConfig();
   if (!url) {
     return "";
   }
@@ -15,9 +12,12 @@ export function imgUrlConverter(url: string) {
       url = "https://" + url;
     }
     return url;
-  } else {
-    return STRAPI_URL + url;
   }
+  if (url.startsWith("http")) {
+    return url;
+  }
+  // static site: media lives in the app's own /public/uploads
+  return url;
 }
 
 export function JTPYStr() {

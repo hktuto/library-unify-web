@@ -131,8 +131,8 @@ onMounted(() => {
       <div><small>"For English, please scroll down"</small></div>
       <div v-if="data.data" class="booksGrid">
         <div v-for="book in data.data" :key="book.id" class="bookItem">
-           <NuxtImg v-if="book.cover" class="mainImg" :src="imgUrlConverter(book.cover.url)" />
-           <NuxtImg v-else class="mainImg" :src="imgUrlConverter('/uploads/260415_book_thumbnail_kv_3b5047c269.png')" />
+           <img v-if="book.cover" class="mainImg" :src="imgUrlConverter(book.cover.url)" />
+           <img v-else class="mainImg" :src="imgUrlConverter('/uploads/260415_book_thumbnail_kv_3b5047c269.png')" />
 
            <div class="content">
              <div class="cat">{{t(book.category_HK)}}</div>

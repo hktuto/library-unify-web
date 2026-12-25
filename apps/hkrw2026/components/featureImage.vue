@@ -1,8 +1,4 @@
 <script setup lang="ts">
-const {
-  public: { STRAPI_URL },
-} = useRuntimeConfig();
-
 const props = defineProps<{
   img: string;
   blurImage: string;
@@ -14,10 +10,10 @@ const props = defineProps<{
     <div class="featureContainer bgGradient">
       <div
         class="blurImage"
-        :style="`background-image:url(${STRAPI_URL + blurImage})`"
+        :style="`background-image:url(${imgUrlConverter(blurImage)})`"
       ></div>
       <div class="featureImage innerGrid">
-        <img :src="STRAPI_URL + img" alt="" />
+        <img :src="imgUrlConverter(img)" alt="" />
       </div>
     </div>
   </div>
